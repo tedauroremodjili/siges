@@ -1,0 +1,6 @@
+<table class="noborder" style="margin-bottom:6px">
+    <tr><td><strong><?php echo e(__('Exam')); ?>:</strong> <?php echo e($exam->name); ?></td><td><strong><?php echo e(__('Date')); ?>:</strong> <?php echo e($exam->held_on->format('d/m/Y')); ?></td><td><strong><?php echo e(__('Time')); ?>:</strong> <?php echo e($exam->timeRange()); ?></td></tr>
+    <?php if(isset($room)): ?><tr><td><strong><?php echo e(__('Room')); ?>:</strong> <?php echo e($room->classroom->name); ?></td><td><strong><?php echo e(__('Supervisor')); ?>:</strong> <?php echo e($room->supervisor?->full_name ?? ''); ?></td><td><strong><?php echo e(__('Students')); ?>:</strong> <?php echo e($room->allocations->count()); ?> / <?php echo e($room->capacity); ?></td></tr><?php endif; ?>
+    <?php if($exam->subjects->isNotEmpty()): ?><tr><td colspan="3"><strong><?php echo e(__('Subjects')); ?>:</strong> <?php echo e($exam->subjects->pluck('name')->join(', ')); ?></td></tr><?php endif; ?>
+</table>
+<?php /**PATH C:\Users\HP\Documents\siges\resources\views/pdf/_exam_info.blade.php ENDPATH**/ ?>

@@ -1,0 +1,145 @@
+/*
+ * SIGES — responsive layer, loaded after app.css.
+ * Phones ≤ 640px · tablets ≤ 1024px · desktops · wide screens ≥ 1600px.
+ * Touch screens (pointer: coarse) get larger targets whatever their width.
+ */
+
+/* ── Every width ───────────────────────────────────── */
+img,video,canvas{max-width:100%;height:auto}
+input,select,textarea{max-width:100%}
+.main{min-width:0}
+.content{margin-inline:auto}
+.topbar .school{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+.modules{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.form-grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.plan-board{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-wrap{-webkit-overflow-scrolling:touch}
+/* The weekly timetable keeps readable columns and scrolls sideways on small screens. */
+.tt{min-width:720px}
+.card,.stat,.module,.filters{min-width:0}
+td{overflow-wrap:break-word}
+.list-item{flex-wrap:wrap}
+.inline-form input{min-width:min(160px,100%)}
+code{overflow-wrap:anywhere}
+.check{flex-wrap:wrap;min-width:0}
+.check>span{min-width:0;overflow-wrap:anywhere}
+
+/* ── Wide screens ──────────────────────────────────── */
+@media(min-width:1600px){
+  .content{max-width:1600px}
+  .g4-wide{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:2200px){
+  body{font-size:15px}
+  .content{max-width:1880px}
+}
+
+/* ── Tablets ───────────────────────────────────────── */
+@media(max-width:1024px){
+  .content{padding:20px 18px 36px}
+  .hero{padding:18px 20px}
+}
+@media(max-width:900px){
+  /* Drawer menu: never wider than the screen, page behind does not scroll. */
+  .sidebar{max-width:88vw;overscroll-behavior:contain}
+  body.nav-open{overflow:hidden}
+  .topbar{gap:8px}
+  .topbar .locales.hide-sm{display:flex}
+  .topbar .school{max-width:42vw}
+  /* 16px inputs: iOS does not zoom on focus. */
+  input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],input[type=time],input[type=datetime-local],input[type=search],input[type=tel],input[type=url],select,textarea{font-size:16px}
+  .hero:before{display:none}
+  .hero .hero-actions{margin-left:0}
+  .module-search{max-width:none}
+}
+
+/* ── Phones ────────────────────────────────────────── */
+@media(max-width:640px){
+  body{font-size:14px}
+  .content{padding:12px 10px 28px}
+  .topbar{padding:8px 10px;gap:6px;flex-wrap:nowrap}
+  .topbar .school{flex:1 1 auto}
+  .topbar .spacer{display:none}
+  .topbar .btn-sm span,.topbar form .btn-sm{white-space:nowrap}
+  .topbar .school{max-width:34vw;font-size:13px}
+  .topbar .btn-sm{padding:4px 8px}
+  .locales button{padding:3px 6px}
+  .page-head{margin-bottom:14px}
+  .page-head .actions{width:100%}
+  .page-head .actions>.btn,.page-head .actions>form{flex:1 1 auto;justify-content:center}
+  .page-head .actions>form>.btn{width:100%;justify-content:center}
+  .card{padding:14px;margin-bottom:14px}
+  .card .form-actions{margin:14px -14px -14px;padding:12px 14px}
+  .card-flush>.card-head{padding:12px 14px}
+  .card-foot{padding:10px 14px}
+  .grid{gap:14px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .stat{padding:10px 12px;gap:10px}
+  .stat .stat-icon{width:34px;height:34px;border-radius:10px}
+  .stat .v{font-size:18px}
+  .hero{padding:16px;border-radius:12px}
+  .hero h2{font-size:18px}
+  .hero .hero-actions{width:100%}
+  .filters{padding:10px}
+  .filters .field{flex:1 1 100%;min-width:0}
+  .filters .filters-buttons{width:100%}
+  .filters .filters-buttons .btn{flex:1;justify-content:center}
+  .form-actions{padding:10px 12px;bottom:6px}
+  .form-actions .btn{flex:1 1 auto;justify-content:center}
+  .inline{gap:8px}
+  .inline>.field,.inline>.btn{flex:1 1 100%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{white-space:nowrap;padding:8px 12px}
+  th,td{padding:8px 10px}
+  .alert{padding:10px 12px}
+  .login{padding:24px 18px}
+  .plan-board{grid-template-columns:1fr}
+
+  /* Lists become cards: each cell shows its column title (data-label, set by app.js). */
+  table.stack-sm thead{display:none}
+  table.stack-sm,table.stack-sm tbody,table.stack-sm tr,table.stack-sm td{display:block;width:100%}
+  table.stack-sm tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack-sm tbody tr:last-child{border-bottom:0}
+  table.stack-sm tr:hover td{background:none}
+  table.stack-sm td{border:0;padding:3px 0;display:flex;gap:12px;justify-content:space-between;align-items:center;text-align:right;min-height:24px}
+  table.stack-sm td:not([data-label]){justify-content:flex-end}
+  table.stack-sm td[data-label]:before{content:attr(data-label);flex-shrink:0;max-width:45%;text-align:left;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
+  table.stack-sm td:first-child{justify-content:flex-start;text-align:left;font-weight:600;font-size:14.5px;padding-bottom:6px}
+  table.stack-sm td:first-child:before{display:none}
+  table.stack-sm td.num{text-align:right}
+  table.stack-sm td.row-actions{width:100%;padding-top:8px}
+  table.stack-sm td.row-actions>div{flex-wrap:wrap;justify-content:flex-end}
+  table.stack-sm td:empty{display:none}
+  table.stack-sm .empty-row td{display:block;text-align:center}
+  table.stack-sm .empty-row td:before{display:none}
+  /* Tables without column titles: the cells of a row simply flow on several lines. */
+  table.stack-plain,table.stack-plain tbody{display:block;width:100%}
+  table.stack-plain tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack-plain tbody tr:last-child{border-bottom:0}
+  table.stack-plain td{display:block;border:0;padding:0;width:auto;text-align:left}
+  table.stack-plain td:first-child{flex:1 1 100%;font-weight:600}
+  table.stack-plain td.row-actions{flex:1 1 100%}
+}
+@media(max-width:380px){
+  .stats{grid-template-columns:1fr}
+  .sidebar .panel{width:calc(100vw - 84px - 24px)}
+  .topbar .school{max-width:28vw}
+}
+
+/* ── Touch screens: comfortable targets ───────────── */
+@media(pointer:coarse){
+  .btn{min-height:40px}
+  .btn-sm{min-height:34px}
+  .icon-btn{width:40px;height:40px}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+  .panel a.nav{padding:11px 10px}
+  .plan-board.js .plan-seat{cursor:pointer;padding:6px 8px}
+  .plan-seat.picked{outline:2px solid var(--blue);background:rgba(var(--blue-rgb),.08)}
+}
+.plan-seat.picked{outline:2px solid var(--blue)}
+
+/* ── Accessibility ─────────────────────────────────── */
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
